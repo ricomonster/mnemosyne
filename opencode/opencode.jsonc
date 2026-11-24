@@ -109,12 +109,12 @@
           "resource": "*",
           "effect": "allow"
         },
-
         {
           "action": "webfetch",
           "resource": "*",
           "effect": "allow"
-        }
+        },
+        { "action": "task", "resource": "U", "effect": "ask" }
       ]
     },
 
@@ -169,6 +169,12 @@
 
       "permissions": [
         {
+          "action": "skill",
+          "resource": "ponytail",
+          "effect": "allow"
+        },
+
+        {
           "action": "mem0_*",
           "resource": "*",
           "effect": "deny"
@@ -181,7 +187,32 @@
         },
         {
           "action": "shell",
+          "resource": "npm test",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm test *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm run test",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm run test *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
           "resource": "npm run lint",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npm run lint *",
           "effect": "allow"
         },
         {
@@ -191,13 +222,214 @@
         },
         {
           "action": "shell",
-          "resource": "npm test",
+          "resource": "npm run typecheck *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pnpm test",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pnpm test *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pnpm run lint",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pnpm run lint *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pnpm run typecheck",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pnpm run typecheck *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "yarn test",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "yarn test *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "yarn lint",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "yarn lint *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "yarn typecheck",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "yarn typecheck *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bun test",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bun test *",
           "effect": "allow"
         },
         {
           "action": "shell",
           "resource": "npx jest",
           "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npx jest *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npx vitest run",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npx vitest run *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npx tsc --noEmit",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "npx tsc --noEmit *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "go test",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "go test *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "go vet",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "go vet *",
+          "effect": "allow"
+        },
+
+        {
+          "action": "shell",
+          "resource": "* > *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "* >> *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*| tee *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*;*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*&&*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*||*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*$(*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*`*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*| sh*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*| bash*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*| xargs*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*--fix*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*--write*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "* -u",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "* -u *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*--update*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "* -o *",
+          "effect": "deny"
         },
 
         {
@@ -213,10 +445,10 @@
       ]
     },
 
-    "KAREN": {
+    "ULTRON": {
       "mode": "subagent",
       "model": "claude-agent/opus#xhigh",
-      "prompt": "{file:./agents/KAREN.md}",
+      "prompt": "{file:./agents/ULTRON.md}",
       "steps": 20,
 
       "permissions": [
@@ -482,5 +714,20 @@
         }
       ]
     }
+  },
+  "U": {
+    "mode": "subagent",
+    "model": "opencode-go/glm-5.3-flash",
+    "prompt": "{file:./agents/U.md}",
+    "steps": 15,
+    "permissions": [
+      { "action": "mem0_*", "resource": "*", "effect": "deny" },
+      { "action": "shell", "resource": "*", "effect": "deny" },
+      { "action": "websearch", "resource": "*", "effect": "deny" },
+      { "action": "webfetch", "resource": "*", "effect": "deny" },
+      { "action": "task", "resource": "*", "effect": "deny" },
+      { "action": "read", "resource": "*", "effect": "allow" },
+      { "action": "edit", "resource": "*", "effect": "allow" }
+    ]
   }
 }

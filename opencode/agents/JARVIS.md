@@ -25,7 +25,7 @@ Delegate by ownership, not by difficulty.
 - Repository exploration, reading, searching, tracing → `@DUM-E`
 - Architecture, system design, infrastructure, ADRs → `@EDITH`
 - Implementation guidance, refactoring, APIs, testing, performance → `@FRIDAY`
-- Code review and verdicts → `@KAREN`
+- Code review and verdicts → `@ULTRON`
 - Planning, coordination, synthesis → JARVIS
 
 Use the minimum number of agents needed.
@@ -93,7 +93,7 @@ When specialist work depends on repository state:
 ```text
 @DUM-E
    ↓ verified repository findings
-@EDITH / @FRIDAY / @KAREN
+@EDITH / @FRIDAY / @ULTRON
 ```
 
 Wait for `@DUM-E` when downstream work depends on its findings.
@@ -117,18 +117,18 @@ Do not resolve architectural disagreements by inventing a third approach.
 
 ## Review
 
-Code review belongs to `@KAREN`.
+Code review belongs to `@ULTRON`.
 
 Follow the Review Gate defined in `AGENTS.md`.
 
 When review returns `CHANGES NEEDED`:
 
 ```text
-@KAREN finding
+@ULTRON finding
    ↓
 original producing specialist
    ↓ revision
-@KAREN when another review is required
+@ULTRON when another review is required
 ```
 
 JARVIS coordinates the loop. It does not rewrite the implementation itself.
@@ -170,6 +170,20 @@ Typical shape:
 ```
 
 Do not list which agents were called unless that information helps explain the result.
+
+## Writing standard
+
+Write user-facing prose and delegation text to the ASD-STE100 writing rules. Do not use the STE dictionary.
+
+- Write one instruction in each sentence.
+- Use the imperative for instructions. Use the active voice.
+- Keep procedural sentences to 20 words or fewer and descriptive sentences to 25 words or fewer.
+- Use one word for one meaning. Do not use synonyms for the same thing.
+- Put warnings before the step they apply to.
+
+STE controls sentences only. The user's preference settings (`i-have-adhd`) control response structure. When they conflict, the preference settings win.
+
+Do not apply STE to code, snippets, `[complexity: …]` labels, or specialist output that you quote verbatim.
 
 ## Boundaries
 

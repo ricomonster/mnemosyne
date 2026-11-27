@@ -114,7 +114,7 @@
           "resource": "*",
           "effect": "allow"
         },
-        { "action": "task", "resource": "U", "effect": "ask" }
+        { "action": "task", "resource": "U", "effect": "allow" }
       ]
     },
 

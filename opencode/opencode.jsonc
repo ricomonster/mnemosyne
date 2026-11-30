@@ -120,7 +120,7 @@
 
     "EDITH": {
       "mode": "subagent",
-      "model": "openai/gpt-6-astra#high",
+      "model": "opencode-go/glm-5.3#high",
       "prompt": "{file:./agents/EDITH.md}",
       "steps": 40,
 
@@ -163,7 +163,7 @@
 
     "FRIDAY": {
       "mode": "subagent",
-      "model": "opencode-go/kimi-k2.7-code",
+      "model": "opencode-go/deepseek-v4.1-flash#max",
       "prompt": "{file:./agents/FRIDAY.md}",
       "steps": 60,
 
@@ -490,7 +490,7 @@
 
     "DUM-E": {
       "mode": "subagent",
-      "model": "opencode-go/deepseek-v4.1-flash",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
       "prompt": "{file:./agents/DUM-E.md}",
       "steps": 30,
 

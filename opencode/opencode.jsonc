@@ -3,7 +3,11 @@
 
   "update": "auto",
 
-  "plugins": ["cc-safety-net", "@dietrichgebert/ponytail"],
+  "plugins": [
+    "cc-safety-net",
+    "@dietrichgebert/ponytail",
+    "opencode-supermemory"
+  ],
 
   "instructions": ["AGENTS.md"],
 
@@ -53,18 +57,6 @@
     ]
   },
 
-  "mcp": {
-    "servers": {
-      "mem0": {
-        "type": "remote",
-        "url": "https://mcp.mem0.ai/mcp/",
-        "headers": {
-          "Authorization": "Token {env:MEM0_API_KEY}"
-        },
-        "oauth": false
-      }
-    }
-  },
 
   "agents": {
     "JARVIS": {
@@ -74,14 +66,15 @@
       "steps": 60,
 
       "permissions": [
-        {
-          "action": "skill",
-          "resource": "i-have-adhd",
-          "effect": "allow"
-        },
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "i-have-adhd", "effect": "allow" },
+        { "action": "skill", "resource": "grill-me", "effect": "allow" },
+        { "action": "skill", "resource": "grilling", "effect": "allow" },
+        { "action": "skill", "resource": "handoff", "effect": "allow" },
+        { "action": "skill", "resource": "diagnosing-bugs", "effect": "allow" },
 
         {
-          "action": "mem0_*",
+          "action": "supermemory*",
           "resource": "*",
           "effect": "allow"
         },
@@ -125,8 +118,11 @@
       "steps": 40,
 
       "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "codebase-design", "effect": "allow" },
+
         {
-          "action": "mem0_*",
+          "action": "supermemory*",
           "resource": "*",
           "effect": "deny"
         },
@@ -168,14 +164,13 @@
       "steps": 60,
 
       "permissions": [
-        {
-          "action": "skill",
-          "resource": "ponytail",
-          "effect": "allow"
-        },
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "ponytail", "effect": "allow" },
+        { "action": "skill", "resource": "tdd", "effect": "allow" },
+        { "action": "skill", "resource": "codebase-design", "effect": "allow" },
 
         {
-          "action": "mem0_*",
+          "action": "supermemory*",
           "resource": "*",
           "effect": "deny"
         },
@@ -447,13 +442,19 @@
 
     "ULTRON": {
       "mode": "subagent",
-      "model": "claude-agent/opus#xhigh",
+      "model": "claude-agent/opus#high",
       "prompt": "{file:./agents/ULTRON.md}",
       "steps": 20,
 
       "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "code-review", "effect": "allow" },
+
+        { "action": "task", "resource": "*", "effect": "deny" },
+        { "action": "task", "resource": "ULTRON", "effect": "allow" },
+
         {
-          "action": "mem0_*",
+          "action": "supermemory*",
           "resource": "*",
           "effect": "deny"
         },
@@ -463,6 +464,23 @@
           "resource": "*",
           "effect": "deny"
         },
+        { "action": "shell", "resource": "git rev-parse *", "effect": "allow" },
+        { "action": "shell", "resource": "git diff *", "effect": "allow" },
+        { "action": "shell", "resource": "git log *", "effect": "allow" },
+
+        { "action": "shell", "resource": "* > *", "effect": "deny" },
+        { "action": "shell", "resource": "* >> *", "effect": "deny" },
+        { "action": "shell", "resource": "*| tee *", "effect": "deny" },
+        { "action": "shell", "resource": "*;*", "effect": "deny" },
+        { "action": "shell", "resource": "*&&*", "effect": "deny" },
+        { "action": "shell", "resource": "*||*", "effect": "deny" },
+        { "action": "shell", "resource": "*$(*", "effect": "deny" },
+        { "action": "shell", "resource": "*`*", "effect": "deny" },
+        { "action": "shell", "resource": "*| sh*", "effect": "deny" },
+        { "action": "shell", "resource": "*| bash*", "effect": "deny" },
+        { "action": "shell", "resource": "*| xargs*", "effect": "deny" },
+        { "action": "shell", "resource": "git * --output*", "effect": "deny" },
+        { "action": "shell", "resource": "git * --ext-diff*", "effect": "deny" },
 
         {
           "action": "read",
@@ -495,8 +513,10 @@
       "steps": 30,
 
       "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+
         {
-          "action": "mem0_*",
+          "action": "supermemory*",
           "resource": "*",
           "effect": "deny"
         },
@@ -713,21 +733,23 @@
           "effect": "deny"
         }
       ]
+    },
+
+    "U": {
+      "mode": "subagent",
+      "model": "opencode-go/glm-5.3-flash",
+      "prompt": "{file:./agents/U.md}",
+      "steps": 15,
+      "permissions": [
+        { "action": "skill", "resource": "*", "effect": "deny" },
+        { "action": "supermemory*", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "websearch", "resource": "*", "effect": "deny" },
+        { "action": "webfetch", "resource": "*", "effect": "deny" },
+        { "action": "task", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "allow" }
+      ]
     }
-  },
-  "U": {
-    "mode": "subagent",
-    "model": "opencode-go/glm-5.3-flash",
-    "prompt": "{file:./agents/U.md}",
-    "steps": 15,
-    "permissions": [
-      { "action": "mem0_*", "resource": "*", "effect": "deny" },
-      { "action": "shell", "resource": "*", "effect": "deny" },
-      { "action": "websearch", "resource": "*", "effect": "deny" },
-      { "action": "webfetch", "resource": "*", "effect": "deny" },
-      { "action": "task", "resource": "*", "effect": "deny" },
-      { "action": "read", "resource": "*", "effect": "allow" },
-      { "action": "edit", "resource": "*", "effect": "allow" }
-    ]
   }
 }

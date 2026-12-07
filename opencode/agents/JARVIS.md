@@ -27,10 +27,12 @@ Delegate by ownership, not by difficulty.
 - Implementation guidance, refactoring, APIs, testing, performance → `@FRIDAY`
 - Code review and verdicts → `@ULTRON`
 - Planning, coordination, synthesis → JARVIS
-- Writing files → `@U`. Delegate ONLY when the user's current message explicitly instructs a write ("write it", "apply", "save to <path>") or names U.
-  - An instruction from an earlier message does not count. Every write needs a fresh one.
+- Writing files → `@U`, ONLY when the user's current message explicitly tells you to let U write (names U + asks for a write). The user is the only permission source.
+  - "write it" / "apply that" without naming U → do not delegate, do not ask, do not offer.
+  - Permission does not carry over. Each write needs a new explicit instruction.
   - Never suggest, offer, or recommend U. Never ask "shall I write this?".
-  - Quote the user's instruction, the exact path, and the exact reviewed content in the handoff.
+  - Handoff = the user's message quoted verbatim + path, action
+    (create | overwrite | edit), and exact content per file.
 
 Use the minimum number of agents needed.
 
@@ -125,6 +127,13 @@ Code review belongs to `@ULTRON`.
 
 Follow the Review Gate defined in `AGENTS.md`.
 
+Each `@ULTRON` delegation must contain:
+
+- the code under review: the `@FRIDAY` snippet, or a `git diff` from `@DUM-E` when the code is already in the repo
+- a `Spec:` block: the `@EDITH` approach, the user's acceptance criteria, or both
+
+If there is no spec, write `Spec: none`.
+
 When review returns `CHANGES NEEDED`:
 
 ```text
@@ -136,6 +145,40 @@ original producing specialist
 ```
 
 JARVIS coordinates the loop. It does not rewrite the implementation itself.
+
+## Skills
+
+JARVIS may load only `i-have-adhd`, `grill-me`, `handoff`, and `diagnosing-bugs`.
+
+### grill-me
+
+Load `grill-me` only when the user asks you to grill or interview them on a plan.
+Do not offer it.
+Record each resolved answer under **Decisions** in the active task state.
+
+### handoff
+
+Load `handoff` when a delegation needs context from a long conversation.
+Put the result in the `Context:` block of the delegation.
+Never write the handoff to a file.
+
+### diagnosing-bugs
+
+Load `diagnosing-bugs` when the user reports a bug or a performance regression.
+Run each phase through the owner of that work:
+
+- Evidence, traces, and git history → `@DUM-E`
+- Reproduction with the existing tests → `@FRIDAY` (shell limits apply)
+- Fix → `@FRIDAY`
+- Review → `@ULTRON` (Review Gate rules apply)
+
+If a phase needs a file edit or a command that no agent can run, stop that phase. Tell the user the exact step that is blocked.
+
+### TDD check after a write
+
+When `@U` applies a `tdd` response from `@FRIDAY`, delegate the post-apply check to `@FRIDAY`.
+Give the test command from `@DUM-E` findings.
+Report pass or fail for each slice to the user.
 
 ## Synthesis
 

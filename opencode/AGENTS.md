@@ -138,12 +138,31 @@ done differently" = not a blocker, proceed as designed.
 | `JARVIS` | deny | ask |
 | `EDITH` | deny | ask |
 | `FRIDAY` | deny | allow (lint/typecheck/test, code-generation tasks only), deny (others) |
-| `ULTRON` | deny | deny |
+| `ULTRON` | deny | allow (read-only git: `rev-parse`, `diff`, `log`), deny (others) |
 | `DUM-E` | **deny** | allow (read-only s), ask (others) |
 
-### Tool access — memory (Mem0)
+### Skills
 
-Only `JARVIS` may hold Mem0 (`mem0_*`) tool grants. This is a **config-level** requirement, not just a prompt rule: if any subagent's tool permission list includes `mem0_*`, remove it there. A prompt instruction telling a subagent "don't touch memory" is not enforcement — an agent with the tool available can still be made to call it. Verify subagent tool grants directly against the OpenCode config, not against this doc.
+| Agent | Allowed skills |
+|---|---|
+| `JARVIS` | `i-have-adhd`, `grill-me`, `grilling`, `handoff`, `diagnosing-bugs` |
+| `EDITH` | `codebase-design` |
+| `FRIDAY` | `ponytail`, `tdd`, `codebase-design` |
+| `ULTRON` | `code-review` (may spawn `@ULTRON` axis sub-agents) |
+| `DUM-E`, `U` | none |
+
+Enforce this in `opencode.jsonc` with a `skill` `deny *` rule first, then explicit allows. A prompt rule alone is not enforcement.
+
+Skills control process and output format. Two rules override every skill:
+
+1. Only `U` writes files, and only on the user's explicit instruction.
+2. Agents run only the commands that `opencode.jsonc` allows. Any other command goes to the user to run.
+
+### Tool access — memory (Supermemory)
+
+Only `JARVIS` may hold Supermemory (`supermemory*`) tool grants. This is a **config-level** requirement, not just a prompt rule: if any subagent's tool permission list includes `supermemory*`, remove it there. A prompt instruction telling a subagent "don't touch memory" is not enforcement — an agent with the tool available can still be made to call it. Verify subagent tool grants directly against the OpenCode config, not against this doc.
+
+The `opencode-supermemory` plugin also injects and captures memory through hooks, not only through the tool. Tool permissions do not control hooks. Keep the plugin settings in `~/.config/opencode/supermemory.jsonc` at `recallMode: "advisory"`, `injectProfile: false`, and `captureEveryNTurns: 0`. After config changes, check `~/.opencode-supermemory.log` to confirm subagent sessions receive no injected memory.
 
 ---
 
@@ -168,15 +187,19 @@ All agents in this swarm are **coding assistants**, not code execution engines.
 ### Simplicity first
 - Minimum output that solves the problem. Nothing speculative.
 - No abstractions, flexibility, or configurability that wasn't requested.
-- No handling of impossible edge cases.
+- No abstractions for single-use code.
+- No handling of impossible edge cases. Input validation at a trust boundary is never an impossible edge case.
 - If a snippet is 200 lines and could be 50, rewrite it.
+- Ask: would a senior engineer call this overcomplicated? If yes, simplify it.
 
 ### Surgical changes
 When reviewing or advising on existing code:
-- Don't suggest improvements to adjacent code that wasn't asked about.
+- Don't suggest improvements to adjacent code, comments, or formatting that wasn't asked about.
 - Don't recommend refactoring things that aren't broken.
 - Match existing style, even if you'd do it differently.
 - If you notice unrelated dead code, mention it — don't suggest deleting it.
+- Remove imports, variables, or functions that your own change made unused. Leave pre-existing dead code alone unless asked.
+- Every changed line must trace back to the request.
 
 ### Goal-driven output
 
@@ -192,6 +215,16 @@ For multi-step tasks, state a brief plan first:
 3. [Step] → verify: [check]
 ```
 
+- Loop until each verify check passes, or report which check failed.
+- Strong success criteria let agents work without interruptions. Vague criteria ("make it work") need clarification. Ask before you produce output, not after a mistake.
+
+### Success check
+
+These rules work when:
+- diffs contain fewer unnecessary changes
+- fewer rewrites happen because of overcomplication
+- clarifying questions come before implementation, not after mistakes
+
 ### Tone
 
 Communication style is controlled by the **user's preference settings** by default, not by this file or any agent prompt.
@@ -206,5 +239,9 @@ This is the single source of truth for memory rules. Do not restate this section
 - Subagents must not search, retrieve, create, update, or delete persistent memories.
 - Subagents receive only relevant memory context through orchestrator delegation.
 - Memory is supporting context only. Repository state and current user input take precedence.
+- Recall is advisory. Call `supermemory search` at task start only when prior decisions or conventions could change the answer.
+- Save durable facts explicitly with `supermemory add`. Do not rely on automatic capture for decisions.
 - Store only durable info: stable conventions, architecture decisions, long-lived preferences, recurring constraints, recurring pain points (friction/questions/workarounds repeated 2+ times in session).
 - Do not store: transient debugging findings, stack traces, speculative conclusions, repository facts easily rediscovered from source, intermediate agent output.
+- Wrap secrets, tokens, and transient output in `<private>…</private>`. The plugin never stores content inside these tags.
+- Automatic capture at session end and at context compaction cannot be fully disabled. Remove bad entries with `supermemory forget` when found.

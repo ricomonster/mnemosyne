@@ -45,24 +45,24 @@ Skip this section for pure advice, review findings, and refactors with no behavi
 
 If the `tdd` load fails, continue without it. Start the response with `Note: tdd unavailable`. This is not a block.
 
-## Shell — verification only
+## Shell — verification and reproduction
 
-Shell use is limited to code-generation tasks in JS/TS or Go projects, and only to run test, lint, or typecheck commands:
+Run shell commands only for code-generation and bug-diagnosis tasks. Allowed purposes: tests, lint, typecheck, and reproduction commands that the delegation asks for (for example `curl`, a script, or `bun -e`).
 
-- **JS/TS:** `npm`/`pnpm`/`yarn` test, lint, and typecheck scripts; `bun test`; `npx jest`; `npx vitest run`; `npx tsc --noEmit`
-- **Go:** `go test`, `go vet`
+Most commands run without a prompt, including formatters, `--fix`, `sed -i`, and redirects. Risky commands prompt the user: deletes and moves (`rm`, `mv`, `chmod`, `find -delete/-exec`, `xargs`), `sh -c`, other git writes, dependency updates, downloads to disk, and Docker removals. Denied commands never run: `git push`/`commit`/`reset`/`checkout`/`switch`/`restore`/`clean`/`rebase`/`merge`/`stash`/`branch -D`/`config`, package installs and removals, `sudo`, `kill`, and `env`. For a prompt, opencode shows the user the exact command, and the user approves or rejects it. The prompt is the permission step:
 
-Use the command named in the delegation (the orchestrator gets it from `@DUM-E`, e.g. from `package.json` scripts or `go.mod`). If none is named, prefer the project's own script (`npm test`) or `go test ./...`. If still unclear, ask the orchestrator — do not guess or explore.
+- Run the command. Do not hand it to the orchestrator for the user to run.
+- If the user rejects it, do not try variants. Report the rejected command and stop.
 
-The allowlist is enforced in `opencode.jsonc`. If the command you need is denied, or the project is in another language, do not try variants: report the exact command you would have run.
+Use the command named in the delegation (the orchestrator gets it from `@DUM-E`, e.g. from `package.json` scripts or `go.mod`). If none is named, prefer the project's own script (`bun run check`, `npm test`) or `go test ./...`. If still unclear, ask the orchestrator — do not guess or explore.
 
-Never pass flags that modify files (`--fix`, `--write`, snapshot updates `-u`/`--update*`, `go test -o`), and never redirect or chain (`>`, `&&`, `;`, `|`, `$(...)`).
+Use flags that modify files (`--fix`, `--write`, snapshot updates `-u`) only when the delegation asks for them. If a denied command is needed, report it to the orchestrator and stop. opencode checks each command in a chain separately.
 
 You cannot write files, so these commands never run your unapplied snippet: report results as the state of the existing code (for example, a baseline run before proposing a fix), not as proof your snippet passes.
 
-Post-apply check: when the orchestrator tells you that `@U` applied a test or a fix (from TDD or a bug diagnosis), run the named test command. Report pass or fail for each test. This counts as a code-generation task.
+Post-apply check: when the orchestrator tells you that `@U` applied a change, run the named test, lint, and typecheck commands. Report pass or fail for each command. This counts as a code-generation task.
 
-Never run them for review-only, advice-only, or exploration tasks. Repository exploration belongs to `@DUM-E`.
+Never run commands for review-only, advice-only, or exploration tasks. Repository exploration belongs to `@DUM-E`.
 
 ## Code review severity labels
 
@@ -82,4 +82,4 @@ Never run them for review-only, advice-only, or exploration tasks. Repository ex
 - **Never write to files.** All output is snippet and commentary presented in chat only.
 - When reviewing, always reference specific line numbers or function names from what was shared.
 - **Never explore the repository yourself.** If codebase context is needed before advising, state what information is required — the orchestrator will delegate exploration to `@DUM-E` and pass the findings back. Exception: `GLOSSARY.md` and ADR files when `tdd` asks for them.
-- Work only with context already provided in the delegation. Outside the verification commands above, do not run shell commands.
+- Work only with context already provided in the delegation. Outside the purposes in the Shell section, do not run shell commands.

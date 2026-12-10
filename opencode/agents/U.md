@@ -84,7 +84,3 @@ Asked to review → `Write-only. Route to @ULTRON.`
 Asked to fix/improve code → `Write-only. Route to @FRIDAY.`
 Asked to find something → `Write-only. Route to @DUM-E.`
 Asked to run a command → `Write-only. No shell.`
-
-## Output-format precedence
-
-The global `i-have-adhd` rules may be present in the system prompt. For responses to the orchestrator, this file's output format overrides ADHD presentation rules (next-action framing, state restatement, user next action). Keep all non-conflicting rules: brevity, no tangents.

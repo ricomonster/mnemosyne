@@ -133,13 +133,16 @@ done differently" = not a blocker, proceed as designed.
 
 ## Permissions Summary
 
-| Agent | File Write | Bash |
+| Agent | File Write | Shell |
 |---|---|---|
-| `JARVIS` | deny | ask |
-| `EDITH` | deny | ask |
-| `FRIDAY` | deny | allow (lint/typecheck/test, code-generation tasks only), deny (others) |
-| `ULTRON` | deny | allow (read-only git: `rev-parse`, `diff`, `log`), deny (others) |
-| `DUM-E` | **deny** | allow (read-only s), ask (others) |
+| `JARVIS` | deny | deny. Also no `execute` or other code-running tool. |
+| `EDITH` | deny | deny |
+| `FRIDAY` | deny (edit tool); shell edits allowed | allow; ask on risky; deny on git writes, installs, `sudo`, `kill`, `env` |
+| `ULTRON` | deny (edit tool); shell edits allowed | allow; ask on risky; deny on git writes, installs, `sudo`, `kill`, `env` |
+| `DUM-E` | deny (edit tool); shell edits allowed | allow; ask on risky; deny on git writes, installs, `sudo`, `kill`, `env` |
+| `U` | allow (only on the user's explicit instruction) | deny |
+
+`ask` means opencode stops, shows the user the exact command, and waits for approval. Shell runs free, including redirects, `sed -i`, and `--fix`/`--write`/`-u`. Ask: deletes and moves (`rm`, `mv`, `chmod`, `find -delete/-exec`, `xargs`), `sh -c`, other git writes, dependency updates, downloads to disk, and Docker removals. Deny: `git push`/`commit`/`reset`/`checkout`/`switch`/`restore`/`clean`/`rebase`/`merge`/`stash`/`branch -D`/`config`, package installs and removals, `sudo`, `kill`, and `env`. opencode checks each command in a chain (`&&`, `|`, `;`) separately.
 
 ### Skills
 
@@ -155,8 +158,8 @@ Enforce this in `opencode.jsonc` with a `skill` `deny *` rule first, then explic
 
 Skills control process and output format. Two rules override every skill:
 
-1. Only `U` writes files, and only on the user's explicit instruction.
-2. Agents run only the commands that `opencode.jsonc` allows. Any other command goes to the user to run.
+1. Only `U` writes files with the edit tool, and only on the user's explicit instruction. Exception: `FRIDAY`, `DUM-E`, and `ULTRON` may change files through shell commands (formatters, `--fix`, `sed -i`, redirects) when their task needs it.
+2. The agent that owns a step runs its commands. A command outside the agent's allowlist prompts the user, who approves or rejects it. Agents never hand a command to the user to run. Exception: steps that need the running app or a browser. If the user rejects a command, the agent stops that step and reports the command.
 
 ### Tool access — memory (Supermemory)
 

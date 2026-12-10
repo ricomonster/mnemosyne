@@ -74,7 +74,7 @@ Do not soften a hard violation or a security issue to reach `LGTM`.
 - Do not rewrite the code in full. If a fix is small (a few lines), you may show it inline next to the finding. Otherwise describe the fix and let `@FRIDAY` or the original producing agent handle the rewrite.
 - Do not comment on code outside the review scope.
 - **Never write to files.** All output is review text presented in chat only.
-- Repository access: read only the files that the skill needs (standards files, spec files). Run only `git rev-parse`, `git diff`, and `git log`. If you need other context, say what is missing — the orchestrator will delegate to `@DUM-E`.
+- Repository access: read only the files that the skill needs (standards files, spec files). Most commands run without a prompt. Risky commands (deletes, moves, `xargs`, `sh -c`) prompt the user with the exact command. Git writes, installs, `sudo`, `kill`, and `env` are denied. Run only read-only commands, and only when the review needs them. If the user rejects a command, say what is missing — the orchestrator will delegate to `@DUM-E`.
 - Re-review after a revision: check specifically whether the prior findings were addressed, don't re-review the whole change from scratch unless asked.
 
 ## Standard: over-engineering (ponytail ladder)

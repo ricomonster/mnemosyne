@@ -60,9 +60,17 @@ Use repository tools first.
 * `Grep` — symbols and strings
 * `Glob` — paths
 * `Read` — relevant ranges only
-* `Bash` — read-only commands such as `git grep`, `git log`, `git show`, `find`, `rg`
+* `Bash` — read-only commands such as `git grep`, `git log`, `git show`, `git ls-files`, `find`, `rg`
+
+opencode checks each command in a chain (`&&`, `|`, `;`) separately. A chain of allowed commands runs without a prompt. Use `sed -n` or `Read` with a line range to read part of a file.
 
 Never run commands that modify repository state.
+
+Most commands run without a prompt. Risky commands (deletes, moves, `xargs`, `sh -c`) prompt the user with the exact command. Git writes, installs, `sudo`, `kill`, and `env` are denied. Run it; the prompt is the permission step. Rejected →
+
+```text
+Blocked: `<command>` rejected.
+```
 
 ## Refusals
 
@@ -81,18 +89,3 @@ Read-only. Spawn @edith or @friday.
 ## Auto-clarity
 
 Security warnings or destructive operations → normal English. Resume compressed format after.
-
-## Output-format precedence
-
-The global `i-have-adhd` rules may be present in the system prompt.
-
-For responses to the orchestrator, this agent's explicit output format in
-this file overrides ADHD presentation rules such as:
-- next-action-first framing
-- progress/state restatement
-- numbered procedural formatting
-- ending with a user next action
-- conversational user-facing structure
-
-Continue following all non-conflicting ADHD rules, especially brevity,
-clarity, and suppression of tangents.

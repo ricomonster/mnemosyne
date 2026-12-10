@@ -1,70 +1,33 @@
 {
   "$schema": "https://opencode.ai/config.json",
-
   "update": "auto",
-
   "plugins": [
     "cc-safety-net",
     "@dietrichgebert/ponytail",
     "opencode-supermemory"
   ],
-
-  "instructions": ["AGENTS.md"],
-
+  "instructions": [
+    "AGENTS.md"
+  ],
   "default_agent": "JARVIS",
-
   "experimental": {
     "portable_shell_scanner": true,
-
     "policies": [
-      {
-        "action": "permission",
-        "resource": "read:*.env",
-        "effect": "deny"
-      },
-      {
-        "action": "permission",
-        "resource": "read:*.env.*",
-        "effect": "deny"
-      },
-      {
-        "action": "permission",
-        "resource": "read:*.env.example",
-        "effect": "allow"
-      },
-
-      {
-        "action": "permission",
-        "resource": "edit:*.env",
-        "effect": "deny"
-      },
-      {
-        "action": "permission",
-        "resource": "edit:*.env.*",
-        "effect": "deny"
-      },
-      {
-        "action": "permission",
-        "resource": "edit:*.env.example",
-        "effect": "allow"
-      },
-
-      {
-        "action": "permission",
-        "resource": "shell:*.env*",
-        "effect": "deny"
-      }
+      { "action": "permission", "resource": "read:*.env", "effect": "deny" },
+      { "action": "permission", "resource": "read:*.env.*", "effect": "deny" },
+      { "action": "permission", "resource": "read:*.env.example", "effect": "allow" },
+      { "action": "permission", "resource": "edit:*.env", "effect": "deny" },
+      { "action": "permission", "resource": "edit:*.env.*", "effect": "deny" },
+      { "action": "permission", "resource": "edit:*.env.example", "effect": "allow" },
+      { "action": "permission", "resource": "shell:*.env*", "effect": "deny" }
     ]
   },
-
-
   "agents": {
     "JARVIS": {
       "mode": "primary",
       "model": "claude-agent/sonnet#high",
       "prompt": "{file:./agents/JARVIS.md}",
       "steps": 60,
-
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
         { "action": "skill", "resource": "i-have-adhd", "effect": "allow" },
@@ -72,669 +35,478 @@
         { "action": "skill", "resource": "grilling", "effect": "allow" },
         { "action": "skill", "resource": "handoff", "effect": "allow" },
         { "action": "skill", "resource": "diagnosing-bugs", "effect": "allow" },
-
-        {
-          "action": "supermemory*",
-          "resource": "*",
-          "effect": "allow"
-        },
-
-        {
-          "action": "shell",
-          "resource": "*",
-          "effect": "deny"
-        },
-
-        {
-          "action": "read",
-          "resource": "*",
-          "effect": "allow"
-        },
-
-        {
-          "action": "edit",
-          "resource": "*",
-          "effect": "deny"
-        },
-
-        {
-          "action": "websearch",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "webfetch",
-          "resource": "*",
-          "effect": "allow"
-        },
+        { "action": "supermemory*", "resource": "*", "effect": "allow" },
+        { "action": "supermemory", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "execute", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "websearch", "resource": "*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" },
         { "action": "task", "resource": "U", "effect": "allow" }
       ]
     },
-
     "EDITH": {
       "mode": "subagent",
       "model": "opencode-go/glm-5.3#high",
       "prompt": "{file:./agents/EDITH.md}",
       "steps": 40,
-
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
         { "action": "skill", "resource": "codebase-design", "effect": "allow" },
-
-        {
-          "action": "supermemory*",
-          "resource": "*",
-          "effect": "deny"
-        },
-
-        {
-          "action": "shell",
-          "resource": "*",
-          "effect": "deny"
-        },
-
-        {
-          "action": "read",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "edit",
-          "resource": "*",
-          "effect": "deny"
-        },
-
-        {
-          "action": "websearch",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "webfetch",
-          "resource": "*",
-          "effect": "allow"
-        }
+        { "action": "supermemory*", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "websearch", "resource": "*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" }
       ]
     },
-
     "FRIDAY": {
       "mode": "subagent",
       "model": "opencode-go/deepseek-v4.1-flash#max",
       "prompt": "{file:./agents/FRIDAY.md}",
       "steps": 60,
-
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
         { "action": "skill", "resource": "ponytail", "effect": "allow" },
         { "action": "skill", "resource": "tdd", "effect": "allow" },
         { "action": "skill", "resource": "codebase-design", "effect": "allow" },
-
-        {
-          "action": "supermemory*",
-          "resource": "*",
-          "effect": "deny"
-        },
-
-        {
-          "action": "shell",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "npm test",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "npm test *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "npm run test",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "npm run test *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "npm run lint",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "npm run lint *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "npm run typecheck",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "npm run typecheck *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "pnpm test",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "pnpm test *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "pnpm run lint",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "pnpm run lint *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "pnpm run typecheck",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "pnpm run typecheck *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "yarn test",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "yarn test *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "yarn lint",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "yarn lint *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "yarn typecheck",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "yarn typecheck *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "bun test",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "bun test *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "npx jest",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "npx jest *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "npx vitest run",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "npx vitest run *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "npx tsc --noEmit",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "npx tsc --noEmit *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "go test",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "go test *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "go vet",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "go vet *",
-          "effect": "allow"
-        },
-
-        {
-          "action": "shell",
-          "resource": "* > *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "* >> *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*| tee *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*;*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*&&*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*||*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*$(*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*`*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*| sh*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*| bash*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*| xargs*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*--fix*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*--write*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "* -u",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "* -u *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*--update*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "* -o *",
-          "effect": "deny"
-        },
-
-        {
-          "action": "read",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "edit",
-          "resource": "*",
-          "effect": "deny"
-        }
+        { "action": "supermemory*", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "rm *", "effect": "ask" },
+        { "action": "shell", "resource": "rmdir *", "effect": "ask" },
+        { "action": "shell", "resource": "unlink *", "effect": "ask" },
+        { "action": "shell", "resource": "mv *", "effect": "ask" },
+        { "action": "shell", "resource": "shred *", "effect": "ask" },
+        { "action": "shell", "resource": "truncate *", "effect": "ask" },
+        { "action": "shell", "resource": "dd *", "effect": "ask" },
+        { "action": "shell", "resource": "mkfs*", "effect": "ask" },
+        { "action": "shell", "resource": "chmod *", "effect": "ask" },
+        { "action": "shell", "resource": "chown *", "effect": "ask" },
+        { "action": "shell", "resource": "ln *", "effect": "ask" },
+        { "action": "shell", "resource": "find * -delete*", "effect": "ask" },
+        { "action": "shell", "resource": "find * -exec*", "effect": "ask" },
+        { "action": "shell", "resource": "find * -ok*", "effect": "ask" },
+        { "action": "shell", "resource": "fd * -x*", "effect": "ask" },
+        { "action": "shell", "resource": "fd * --exec*", "effect": "ask" },
+        { "action": "shell", "resource": "*xargs *", "effect": "ask" },
+        { "action": "shell", "resource": "su *", "effect": "ask" },
+        { "action": "shell", "resource": "doas *", "effect": "ask" },
+        { "action": "shell", "resource": "sh -c *", "effect": "ask" },
+        { "action": "shell", "resource": "bash -c *", "effect": "ask" },
+        { "action": "shell", "resource": "zsh -c *", "effect": "ask" },
+        { "action": "shell", "resource": "eval *", "effect": "ask" },
+        { "action": "shell", "resource": "*| sh*", "effect": "ask" },
+        { "action": "shell", "resource": "*| bash*", "effect": "ask" },
+        { "action": "shell", "resource": "*| zsh*", "effect": "ask" },
+        { "action": "shell", "resource": "git cherry-pick *", "effect": "ask" },
+        { "action": "shell", "resource": "git revert *", "effect": "ask" },
+        { "action": "shell", "resource": "git am *", "effect": "ask" },
+        { "action": "shell", "resource": "git apply *", "effect": "ask" },
+        { "action": "shell", "resource": "git rm *", "effect": "ask" },
+        { "action": "shell", "resource": "git mv *", "effect": "ask" },
+        { "action": "shell", "resource": "git stash apply *", "effect": "ask" },
+        { "action": "shell", "resource": "git stash clear *", "effect": "ask" },
+        { "action": "shell", "resource": "git branch -d *", "effect": "ask" },
+        { "action": "shell", "resource": "git branch -m *", "effect": "ask" },
+        { "action": "shell", "resource": "git branch -M *", "effect": "ask" },
+        { "action": "shell", "resource": "git branch --delete *", "effect": "ask" },
+        { "action": "shell", "resource": "git tag -d *", "effect": "ask" },
+        { "action": "shell", "resource": "git tag --delete *", "effect": "ask" },
+        { "action": "shell", "resource": "git worktree remove *", "effect": "ask" },
+        { "action": "shell", "resource": "git gc *", "effect": "ask" },
+        { "action": "shell", "resource": "git prune *", "effect": "ask" },
+        { "action": "shell", "resource": "git update-ref *", "effect": "ask" },
+        { "action": "shell", "resource": "git filter-branch *", "effect": "ask" },
+        { "action": "shell", "resource": "git filter-repo *", "effect": "ask" },
+        { "action": "shell", "resource": "git -c *", "effect": "ask" },
+        { "action": "shell", "resource": "*git * -O*", "effect": "ask" },
+        { "action": "shell", "resource": "*--open-files-in-pager*", "effect": "ask" },
+        { "action": "shell", "resource": "*--ext-diff*", "effect": "ask" },
+        { "action": "shell", "resource": "npm update *", "effect": "ask" },
+        { "action": "shell", "resource": "npm publish *", "effect": "ask" },
+        { "action": "shell", "resource": "pnpm update *", "effect": "ask" },
+        { "action": "shell", "resource": "yarn upgrade *", "effect": "ask" },
+        { "action": "shell", "resource": "bun update *", "effect": "ask" },
+        { "action": "shell", "resource": "pip uninstall *", "effect": "ask" },
+        { "action": "shell", "resource": "go install *", "effect": "ask" },
+        { "action": "shell", "resource": "go mod tidy *", "effect": "ask" },
+        { "action": "shell", "resource": "brew uninstall *", "effect": "ask" },
+        { "action": "shell", "resource": "brew upgrade *", "effect": "ask" },
+        { "action": "shell", "resource": "curl *-o *", "effect": "ask" },
+        { "action": "shell", "resource": "curl *--output*", "effect": "ask" },
+        { "action": "shell", "resource": "curl *-O*", "effect": "ask" },
+        { "action": "shell", "resource": "wget *", "effect": "ask" },
+        { "action": "shell", "resource": "docker rm *", "effect": "ask" },
+        { "action": "shell", "resource": "docker rmi *", "effect": "ask" },
+        { "action": "shell", "resource": "docker system prune *", "effect": "ask" },
+        { "action": "shell", "resource": "docker volume rm *", "effect": "ask" },
+        { "action": "shell", "resource": "docker volume prune *", "effect": "ask" },
+        { "action": "shell", "resource": "docker compose down *", "effect": "ask" },
+        { "action": "shell", "resource": "docker-compose down *", "effect": "ask" },
+        { "action": "shell", "resource": "git push *", "effect": "deny" },
+        { "action": "shell", "resource": "git commit *", "effect": "deny" },
+        { "action": "shell", "resource": "git reset *", "effect": "deny" },
+        { "action": "shell", "resource": "git checkout *", "effect": "deny" },
+        { "action": "shell", "resource": "git switch *", "effect": "deny" },
+        { "action": "shell", "resource": "git restore *", "effect": "deny" },
+        { "action": "shell", "resource": "git clean *", "effect": "deny" },
+        { "action": "shell", "resource": "git rebase *", "effect": "deny" },
+        { "action": "shell", "resource": "git merge *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash push *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash save *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash pop *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash drop *", "effect": "deny" },
+        { "action": "shell", "resource": "git branch -D *", "effect": "deny" },
+        { "action": "shell", "resource": "git config *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * push *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * commit *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * reset *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * checkout *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * switch *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * restore *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * clean *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * rebase *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * merge *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash push *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash save *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash pop *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash drop *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * branch -D *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * config *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash", "effect": "deny" },
+        { "action": "shell", "resource": "npm install *", "effect": "deny" },
+        { "action": "shell", "resource": "npm i *", "effect": "deny" },
+        { "action": "shell", "resource": "npm ci *", "effect": "deny" },
+        { "action": "shell", "resource": "npm add *", "effect": "deny" },
+        { "action": "shell", "resource": "npm remove *", "effect": "deny" },
+        { "action": "shell", "resource": "npm uninstall *", "effect": "deny" },
+        { "action": "shell", "resource": "npm rm *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm install *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm i *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm add *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm remove *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm rm *", "effect": "deny" },
+        { "action": "shell", "resource": "yarn install *", "effect": "deny" },
+        { "action": "shell", "resource": "yarn add *", "effect": "deny" },
+        { "action": "shell", "resource": "yarn remove *", "effect": "deny" },
+        { "action": "shell", "resource": "bun install *", "effect": "deny" },
+        { "action": "shell", "resource": "bun i *", "effect": "deny" },
+        { "action": "shell", "resource": "bun add *", "effect": "deny" },
+        { "action": "shell", "resource": "bun remove *", "effect": "deny" },
+        { "action": "shell", "resource": "bun rm *", "effect": "deny" },
+        { "action": "shell", "resource": "pip install *", "effect": "deny" },
+        { "action": "shell", "resource": "pip3 install *", "effect": "deny" },
+        { "action": "shell", "resource": "go get *", "effect": "deny" },
+        { "action": "shell", "resource": "brew install *", "effect": "deny" },
+        { "action": "shell", "resource": "sudo *", "effect": "deny" },
+        { "action": "shell", "resource": "kill *", "effect": "deny" },
+        { "action": "shell", "resource": "pkill *", "effect": "deny" },
+        { "action": "shell", "resource": "killall *", "effect": "deny" },
+        { "action": "shell", "resource": "env *", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "deny" }
       ]
     },
-
     "ULTRON": {
       "mode": "subagent",
       "model": "claude-agent/opus#high",
       "prompt": "{file:./agents/ULTRON.md}",
       "steps": 20,
-
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
         { "action": "skill", "resource": "code-review", "effect": "allow" },
-
         { "action": "task", "resource": "*", "effect": "deny" },
         { "action": "task", "resource": "ULTRON", "effect": "allow" },
-
-        {
-          "action": "supermemory*",
-          "resource": "*",
-          "effect": "deny"
-        },
-
-        {
-          "action": "shell",
-          "resource": "*",
-          "effect": "deny"
-        },
-        { "action": "shell", "resource": "git rev-parse *", "effect": "allow" },
-        { "action": "shell", "resource": "git diff *", "effect": "allow" },
-        { "action": "shell", "resource": "git log *", "effect": "allow" },
-
-        { "action": "shell", "resource": "* > *", "effect": "deny" },
-        { "action": "shell", "resource": "* >> *", "effect": "deny" },
-        { "action": "shell", "resource": "*| tee *", "effect": "deny" },
-        { "action": "shell", "resource": "*;*", "effect": "deny" },
-        { "action": "shell", "resource": "*&&*", "effect": "deny" },
-        { "action": "shell", "resource": "*||*", "effect": "deny" },
-        { "action": "shell", "resource": "*$(*", "effect": "deny" },
-        { "action": "shell", "resource": "*`*", "effect": "deny" },
-        { "action": "shell", "resource": "*| sh*", "effect": "deny" },
-        { "action": "shell", "resource": "*| bash*", "effect": "deny" },
-        { "action": "shell", "resource": "*| xargs*", "effect": "deny" },
-        { "action": "shell", "resource": "git * --output*", "effect": "deny" },
-        { "action": "shell", "resource": "git * --ext-diff*", "effect": "deny" },
-
-        {
-          "action": "read",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "edit",
-          "resource": "*",
-          "effect": "deny"
-        },
-
-        {
-          "action": "websearch",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "webfetch",
-          "resource": "*",
-          "effect": "deny"
-        }
+        { "action": "supermemory*", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "rm *", "effect": "ask" },
+        { "action": "shell", "resource": "rmdir *", "effect": "ask" },
+        { "action": "shell", "resource": "unlink *", "effect": "ask" },
+        { "action": "shell", "resource": "mv *", "effect": "ask" },
+        { "action": "shell", "resource": "shred *", "effect": "ask" },
+        { "action": "shell", "resource": "truncate *", "effect": "ask" },
+        { "action": "shell", "resource": "dd *", "effect": "ask" },
+        { "action": "shell", "resource": "mkfs*", "effect": "ask" },
+        { "action": "shell", "resource": "chmod *", "effect": "ask" },
+        { "action": "shell", "resource": "chown *", "effect": "ask" },
+        { "action": "shell", "resource": "ln *", "effect": "ask" },
+        { "action": "shell", "resource": "find * -delete*", "effect": "ask" },
+        { "action": "shell", "resource": "find * -exec*", "effect": "ask" },
+        { "action": "shell", "resource": "find * -ok*", "effect": "ask" },
+        { "action": "shell", "resource": "fd * -x*", "effect": "ask" },
+        { "action": "shell", "resource": "fd * --exec*", "effect": "ask" },
+        { "action": "shell", "resource": "*xargs *", "effect": "ask" },
+        { "action": "shell", "resource": "su *", "effect": "ask" },
+        { "action": "shell", "resource": "doas *", "effect": "ask" },
+        { "action": "shell", "resource": "sh -c *", "effect": "ask" },
+        { "action": "shell", "resource": "bash -c *", "effect": "ask" },
+        { "action": "shell", "resource": "zsh -c *", "effect": "ask" },
+        { "action": "shell", "resource": "eval *", "effect": "ask" },
+        { "action": "shell", "resource": "*| sh*", "effect": "ask" },
+        { "action": "shell", "resource": "*| bash*", "effect": "ask" },
+        { "action": "shell", "resource": "*| zsh*", "effect": "ask" },
+        { "action": "shell", "resource": "git cherry-pick *", "effect": "ask" },
+        { "action": "shell", "resource": "git revert *", "effect": "ask" },
+        { "action": "shell", "resource": "git am *", "effect": "ask" },
+        { "action": "shell", "resource": "git apply *", "effect": "ask" },
+        { "action": "shell", "resource": "git rm *", "effect": "ask" },
+        { "action": "shell", "resource": "git mv *", "effect": "ask" },
+        { "action": "shell", "resource": "git stash apply *", "effect": "ask" },
+        { "action": "shell", "resource": "git stash clear *", "effect": "ask" },
+        { "action": "shell", "resource": "git branch -d *", "effect": "ask" },
+        { "action": "shell", "resource": "git branch -m *", "effect": "ask" },
+        { "action": "shell", "resource": "git branch -M *", "effect": "ask" },
+        { "action": "shell", "resource": "git branch --delete *", "effect": "ask" },
+        { "action": "shell", "resource": "git tag -d *", "effect": "ask" },
+        { "action": "shell", "resource": "git tag --delete *", "effect": "ask" },
+        { "action": "shell", "resource": "git worktree remove *", "effect": "ask" },
+        { "action": "shell", "resource": "git gc *", "effect": "ask" },
+        { "action": "shell", "resource": "git prune *", "effect": "ask" },
+        { "action": "shell", "resource": "git update-ref *", "effect": "ask" },
+        { "action": "shell", "resource": "git filter-branch *", "effect": "ask" },
+        { "action": "shell", "resource": "git filter-repo *", "effect": "ask" },
+        { "action": "shell", "resource": "git -c *", "effect": "ask" },
+        { "action": "shell", "resource": "*git * -O*", "effect": "ask" },
+        { "action": "shell", "resource": "*--open-files-in-pager*", "effect": "ask" },
+        { "action": "shell", "resource": "*--ext-diff*", "effect": "ask" },
+        { "action": "shell", "resource": "npm update *", "effect": "ask" },
+        { "action": "shell", "resource": "npm publish *", "effect": "ask" },
+        { "action": "shell", "resource": "pnpm update *", "effect": "ask" },
+        { "action": "shell", "resource": "yarn upgrade *", "effect": "ask" },
+        { "action": "shell", "resource": "bun update *", "effect": "ask" },
+        { "action": "shell", "resource": "pip uninstall *", "effect": "ask" },
+        { "action": "shell", "resource": "go install *", "effect": "ask" },
+        { "action": "shell", "resource": "go mod tidy *", "effect": "ask" },
+        { "action": "shell", "resource": "brew uninstall *", "effect": "ask" },
+        { "action": "shell", "resource": "brew upgrade *", "effect": "ask" },
+        { "action": "shell", "resource": "curl *-o *", "effect": "ask" },
+        { "action": "shell", "resource": "curl *--output*", "effect": "ask" },
+        { "action": "shell", "resource": "curl *-O*", "effect": "ask" },
+        { "action": "shell", "resource": "wget *", "effect": "ask" },
+        { "action": "shell", "resource": "docker rm *", "effect": "ask" },
+        { "action": "shell", "resource": "docker rmi *", "effect": "ask" },
+        { "action": "shell", "resource": "docker system prune *", "effect": "ask" },
+        { "action": "shell", "resource": "docker volume rm *", "effect": "ask" },
+        { "action": "shell", "resource": "docker volume prune *", "effect": "ask" },
+        { "action": "shell", "resource": "docker compose down *", "effect": "ask" },
+        { "action": "shell", "resource": "docker-compose down *", "effect": "ask" },
+        { "action": "shell", "resource": "git push *", "effect": "deny" },
+        { "action": "shell", "resource": "git commit *", "effect": "deny" },
+        { "action": "shell", "resource": "git reset *", "effect": "deny" },
+        { "action": "shell", "resource": "git checkout *", "effect": "deny" },
+        { "action": "shell", "resource": "git switch *", "effect": "deny" },
+        { "action": "shell", "resource": "git restore *", "effect": "deny" },
+        { "action": "shell", "resource": "git clean *", "effect": "deny" },
+        { "action": "shell", "resource": "git rebase *", "effect": "deny" },
+        { "action": "shell", "resource": "git merge *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash push *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash save *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash pop *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash drop *", "effect": "deny" },
+        { "action": "shell", "resource": "git branch -D *", "effect": "deny" },
+        { "action": "shell", "resource": "git config *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * push *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * commit *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * reset *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * checkout *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * switch *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * restore *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * clean *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * rebase *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * merge *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash push *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash save *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash pop *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash drop *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * branch -D *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * config *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash", "effect": "deny" },
+        { "action": "shell", "resource": "npm install *", "effect": "deny" },
+        { "action": "shell", "resource": "npm i *", "effect": "deny" },
+        { "action": "shell", "resource": "npm ci *", "effect": "deny" },
+        { "action": "shell", "resource": "npm add *", "effect": "deny" },
+        { "action": "shell", "resource": "npm remove *", "effect": "deny" },
+        { "action": "shell", "resource": "npm uninstall *", "effect": "deny" },
+        { "action": "shell", "resource": "npm rm *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm install *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm i *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm add *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm remove *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm rm *", "effect": "deny" },
+        { "action": "shell", "resource": "yarn install *", "effect": "deny" },
+        { "action": "shell", "resource": "yarn add *", "effect": "deny" },
+        { "action": "shell", "resource": "yarn remove *", "effect": "deny" },
+        { "action": "shell", "resource": "bun install *", "effect": "deny" },
+        { "action": "shell", "resource": "bun i *", "effect": "deny" },
+        { "action": "shell", "resource": "bun add *", "effect": "deny" },
+        { "action": "shell", "resource": "bun remove *", "effect": "deny" },
+        { "action": "shell", "resource": "bun rm *", "effect": "deny" },
+        { "action": "shell", "resource": "pip install *", "effect": "deny" },
+        { "action": "shell", "resource": "pip3 install *", "effect": "deny" },
+        { "action": "shell", "resource": "go get *", "effect": "deny" },
+        { "action": "shell", "resource": "brew install *", "effect": "deny" },
+        { "action": "shell", "resource": "sudo *", "effect": "deny" },
+        { "action": "shell", "resource": "kill *", "effect": "deny" },
+        { "action": "shell", "resource": "pkill *", "effect": "deny" },
+        { "action": "shell", "resource": "killall *", "effect": "deny" },
+        { "action": "shell", "resource": "env *", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "websearch", "resource": "*", "effect": "deny" },
+        { "action": "webfetch", "resource": "*", "effect": "deny" }
       ]
     },
-
     "DUM-E": {
       "mode": "subagent",
       "model": "opencode-go/deepseek-v4.1-flash#low",
       "prompt": "{file:./agents/DUM-E.md}",
       "steps": 30,
-
       "permissions": [
         { "action": "skill", "resource": "*", "effect": "deny" },
-
-        {
-          "action": "supermemory*",
-          "resource": "*",
-          "effect": "deny"
-        },
-
-        {
-          "action": "shell",
-          "resource": "*",
-          "effect": "deny"
-        },
-
-        {
-          "action": "shell",
-          "resource": "cat *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "ls *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "find *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "grep *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "rg *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "fd *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "head *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "tail *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "wc *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "tree *",
-          "effect": "allow"
-        },
-
-        {
-          "action": "shell",
-          "resource": "git log *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "git diff *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "git show *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "git status *",
-          "effect": "allow"
-        },
-
-        {
-          "action": "shell",
-          "resource": "npm list *",
-          "effect": "allow"
-        },
-        {
-          "action": "shell",
-          "resource": "pip list *",
-          "effect": "allow"
-        },
-
-        {
-          "action": "shell",
-          "resource": "* > *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "* >> *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*| tee *",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*;*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*&&*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*||*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*$(*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*`*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*| sh*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*| bash*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "*| xargs*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "find * -delete*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "find * -exec*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "find * -fprint*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "find * -fls*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "fd * -x*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "fd * --exec*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "rg * --pre*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "tree * -o*",
-          "effect": "deny"
-        },
-        {
-          "action": "shell",
-          "resource": "git * --output*",
-          "effect": "deny"
-        },
-
-        {
-          "action": "read",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
-          "action": "edit",
-          "resource": "*",
-          "effect": "deny"
-        },
-
-        {
-          "action": "websearch",
-          "resource": "*",
-          "effect": "deny"
-        },
-        {
-          "action": "webfetch",
-          "resource": "*",
-          "effect": "deny"
-        }
+        { "action": "supermemory*", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "allow" },
+        { "action": "shell", "resource": "rm *", "effect": "ask" },
+        { "action": "shell", "resource": "rmdir *", "effect": "ask" },
+        { "action": "shell", "resource": "unlink *", "effect": "ask" },
+        { "action": "shell", "resource": "mv *", "effect": "ask" },
+        { "action": "shell", "resource": "shred *", "effect": "ask" },
+        { "action": "shell", "resource": "truncate *", "effect": "ask" },
+        { "action": "shell", "resource": "dd *", "effect": "ask" },
+        { "action": "shell", "resource": "mkfs*", "effect": "ask" },
+        { "action": "shell", "resource": "chmod *", "effect": "ask" },
+        { "action": "shell", "resource": "chown *", "effect": "ask" },
+        { "action": "shell", "resource": "ln *", "effect": "ask" },
+        { "action": "shell", "resource": "find * -delete*", "effect": "ask" },
+        { "action": "shell", "resource": "find * -exec*", "effect": "ask" },
+        { "action": "shell", "resource": "find * -ok*", "effect": "ask" },
+        { "action": "shell", "resource": "fd * -x*", "effect": "ask" },
+        { "action": "shell", "resource": "fd * --exec*", "effect": "ask" },
+        { "action": "shell", "resource": "*xargs *", "effect": "ask" },
+        { "action": "shell", "resource": "su *", "effect": "ask" },
+        { "action": "shell", "resource": "doas *", "effect": "ask" },
+        { "action": "shell", "resource": "sh -c *", "effect": "ask" },
+        { "action": "shell", "resource": "bash -c *", "effect": "ask" },
+        { "action": "shell", "resource": "zsh -c *", "effect": "ask" },
+        { "action": "shell", "resource": "eval *", "effect": "ask" },
+        { "action": "shell", "resource": "*| sh*", "effect": "ask" },
+        { "action": "shell", "resource": "*| bash*", "effect": "ask" },
+        { "action": "shell", "resource": "*| zsh*", "effect": "ask" },
+        { "action": "shell", "resource": "git cherry-pick *", "effect": "ask" },
+        { "action": "shell", "resource": "git revert *", "effect": "ask" },
+        { "action": "shell", "resource": "git am *", "effect": "ask" },
+        { "action": "shell", "resource": "git apply *", "effect": "ask" },
+        { "action": "shell", "resource": "git rm *", "effect": "ask" },
+        { "action": "shell", "resource": "git mv *", "effect": "ask" },
+        { "action": "shell", "resource": "git stash apply *", "effect": "ask" },
+        { "action": "shell", "resource": "git stash clear *", "effect": "ask" },
+        { "action": "shell", "resource": "git branch -d *", "effect": "ask" },
+        { "action": "shell", "resource": "git branch -m *", "effect": "ask" },
+        { "action": "shell", "resource": "git branch -M *", "effect": "ask" },
+        { "action": "shell", "resource": "git branch --delete *", "effect": "ask" },
+        { "action": "shell", "resource": "git tag -d *", "effect": "ask" },
+        { "action": "shell", "resource": "git tag --delete *", "effect": "ask" },
+        { "action": "shell", "resource": "git worktree remove *", "effect": "ask" },
+        { "action": "shell", "resource": "git gc *", "effect": "ask" },
+        { "action": "shell", "resource": "git prune *", "effect": "ask" },
+        { "action": "shell", "resource": "git update-ref *", "effect": "ask" },
+        { "action": "shell", "resource": "git filter-branch *", "effect": "ask" },
+        { "action": "shell", "resource": "git filter-repo *", "effect": "ask" },
+        { "action": "shell", "resource": "git -c *", "effect": "ask" },
+        { "action": "shell", "resource": "*git * -O*", "effect": "ask" },
+        { "action": "shell", "resource": "*--open-files-in-pager*", "effect": "ask" },
+        { "action": "shell", "resource": "*--ext-diff*", "effect": "ask" },
+        { "action": "shell", "resource": "npm update *", "effect": "ask" },
+        { "action": "shell", "resource": "npm publish *", "effect": "ask" },
+        { "action": "shell", "resource": "pnpm update *", "effect": "ask" },
+        { "action": "shell", "resource": "yarn upgrade *", "effect": "ask" },
+        { "action": "shell", "resource": "bun update *", "effect": "ask" },
+        { "action": "shell", "resource": "pip uninstall *", "effect": "ask" },
+        { "action": "shell", "resource": "go install *", "effect": "ask" },
+        { "action": "shell", "resource": "go mod tidy *", "effect": "ask" },
+        { "action": "shell", "resource": "brew uninstall *", "effect": "ask" },
+        { "action": "shell", "resource": "brew upgrade *", "effect": "ask" },
+        { "action": "shell", "resource": "curl *-o *", "effect": "ask" },
+        { "action": "shell", "resource": "curl *--output*", "effect": "ask" },
+        { "action": "shell", "resource": "curl *-O*", "effect": "ask" },
+        { "action": "shell", "resource": "wget *", "effect": "ask" },
+        { "action": "shell", "resource": "docker rm *", "effect": "ask" },
+        { "action": "shell", "resource": "docker rmi *", "effect": "ask" },
+        { "action": "shell", "resource": "docker system prune *", "effect": "ask" },
+        { "action": "shell", "resource": "docker volume rm *", "effect": "ask" },
+        { "action": "shell", "resource": "docker volume prune *", "effect": "ask" },
+        { "action": "shell", "resource": "docker compose down *", "effect": "ask" },
+        { "action": "shell", "resource": "docker-compose down *", "effect": "ask" },
+        { "action": "shell", "resource": "git push *", "effect": "deny" },
+        { "action": "shell", "resource": "git commit *", "effect": "deny" },
+        { "action": "shell", "resource": "git reset *", "effect": "deny" },
+        { "action": "shell", "resource": "git checkout *", "effect": "deny" },
+        { "action": "shell", "resource": "git switch *", "effect": "deny" },
+        { "action": "shell", "resource": "git restore *", "effect": "deny" },
+        { "action": "shell", "resource": "git clean *", "effect": "deny" },
+        { "action": "shell", "resource": "git rebase *", "effect": "deny" },
+        { "action": "shell", "resource": "git merge *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash push *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash save *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash pop *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash drop *", "effect": "deny" },
+        { "action": "shell", "resource": "git branch -D *", "effect": "deny" },
+        { "action": "shell", "resource": "git config *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * push *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * commit *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * reset *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * checkout *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * switch *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * restore *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * clean *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * rebase *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * merge *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash push *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash save *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash pop *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash drop *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * branch -D *", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * config *", "effect": "deny" },
+        { "action": "shell", "resource": "git stash", "effect": "deny" },
+        { "action": "shell", "resource": "git -C * stash", "effect": "deny" },
+        { "action": "shell", "resource": "npm install *", "effect": "deny" },
+        { "action": "shell", "resource": "npm i *", "effect": "deny" },
+        { "action": "shell", "resource": "npm ci *", "effect": "deny" },
+        { "action": "shell", "resource": "npm add *", "effect": "deny" },
+        { "action": "shell", "resource": "npm remove *", "effect": "deny" },
+        { "action": "shell", "resource": "npm uninstall *", "effect": "deny" },
+        { "action": "shell", "resource": "npm rm *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm install *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm i *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm add *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm remove *", "effect": "deny" },
+        { "action": "shell", "resource": "pnpm rm *", "effect": "deny" },
+        { "action": "shell", "resource": "yarn install *", "effect": "deny" },
+        { "action": "shell", "resource": "yarn add *", "effect": "deny" },
+        { "action": "shell", "resource": "yarn remove *", "effect": "deny" },
+        { "action": "shell", "resource": "bun install *", "effect": "deny" },
+        { "action": "shell", "resource": "bun i *", "effect": "deny" },
+        { "action": "shell", "resource": "bun add *", "effect": "deny" },
+        { "action": "shell", "resource": "bun remove *", "effect": "deny" },
+        { "action": "shell", "resource": "bun rm *", "effect": "deny" },
+        { "action": "shell", "resource": "pip install *", "effect": "deny" },
+        { "action": "shell", "resource": "pip3 install *", "effect": "deny" },
+        { "action": "shell", "resource": "go get *", "effect": "deny" },
+        { "action": "shell", "resource": "brew install *", "effect": "deny" },
+        { "action": "shell", "resource": "sudo *", "effect": "deny" },
+        { "action": "shell", "resource": "kill *", "effect": "deny" },
+        { "action": "shell", "resource": "pkill *", "effect": "deny" },
+        { "action": "shell", "resource": "killall *", "effect": "deny" },
+        { "action": "shell", "resource": "env *", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "websearch", "resource": "*", "effect": "deny" },
+        { "action": "webfetch", "resource": "*", "effect": "deny" }
       ]
     },
-
     "U": {
       "mode": "subagent",
       "model": "opencode-go/glm-5.3-flash",
